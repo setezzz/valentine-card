@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #ffb6d5);
+    overflow: hidden;
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === КОНВЕРТ === */
+.envelope {
+    position: relative;
+    z-index: 10;
+}
+
+.cover {
+    background: #ff85b3;
+    padding: 20px 30px;
+    border-radius: 20px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(255,105,180,0.5);
+}
+
+.card {
+    display: none;
+    background: #fff0f6;
+    width: 360px;
+    padding: 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
+}
+
+/* === КОНТЕНТ === */
+h1 {
+    color: #ff5fa2;
+    font-size: 22px;
+}
+
+.kitties {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.kitty {
+    width: 120px;
+}
+
+.message {
+    color: #d63384;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* === КНОПКИ === */
+.buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.buttons a,
+.buttons button {
+    border: none;
+    text-decoration: none;
+    background: linear-gradient(135deg, #ff85b3, #ff5fa2);
+    color: white;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(255, 105, 180, 0.4);
+}
+
+.buttons a:hover,
+.buttons button:hover {
+    transform: scale(1.05);
+}
+
+/* === СЕРДЕЧКИ === */
+.heart {
+    position: absolute;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* === POPUP === */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 182, 213, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popup-content {
+    background: #fff0f6;
+    padding: 20px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popup-content iframe {
+    border-radius: 15px;
+}
+
+.popup-content button {
+    margin-top: 20px;
+    background: linear-gradient(135deg, #ff85b3, #ff5fa2);
+    border: none;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* === АДАПТАЦИЯ === */
+@media (max-width: 480px) {
+    .card {
+        width: 90%;
+    }
+}
+
+.volume-control {
+    width: 100%;
+    margin-top: 15px;
+    text-align: center;
+    color: #d63384;
+}
+
+.volume-control input[type="range"] {
+    width: 80%;
+    margin: 8px 0;
+}
+
+.volume-control small {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+}
